@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曦园铁馆 — 山西大学东山校区</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#fff;
+  --bg:#f5f3ff;
+  --bg-alt:#ede9fe;
+  --text:#0f172a;
+  --text-secondary:#475569;
+  --text-muted:#94a3b8;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+
+  /* Gradients */
+  --grad-fire:linear-gradient(135deg,#7c3aed,#3b82f6);
+  --grad-sunset:linear-gradient(135deg,#8b5cf6,#6366f1,#3b82f6);
+  --grad-ocean:linear-gradient(135deg,#06b6d4,#3b82f6);
+  --grad-royal:linear-gradient(135deg,#7c3aed,#6366f1,#8b5cf6);
+  --grad-warm:linear-gradient(135deg,#f8fafc,#eff6ff,#f5f3ff);
+  --grad-dark:linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a);
+  --grad-hero:linear-gradient(160deg,#0c0a1d 0%,#1e1b4b 40%,#172554 70%,#0f172a 100%);
+  --grad-card:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.6) 100%);
+
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 24px rgba(0,0,0,0.06);
+  --shadow-lg:0 12px 48px rgba(0,0,0,0.1);
+  --shadow-xl:0 24px 64px rgba(0,0,0,0.14);
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans','Noto Sans SC',sans-serif;
+  background:linear-gradient(180deg,#f5f3ff 0%,#eff6ff 40%,#ede9fe 70%,#f1f5f9 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== GRADIENT ORBS (ambient) ===== */
+.gradient-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.gradient-orb{
+  position:absolute;border-radius:50%;filter:blur(100px);opacity:0.15;
+  animation:orb-float 20s ease-in-out infinite;
+}
+.gradient-orb:nth-child(1){
+  width:500px;height:500px;
+  background:radial-gradient(circle,#8b5cf6,transparent);
+  top:-100px;right:-100px;
+  animation-delay:0s;
+}
+.gradient-orb:nth-child(2){
+  width:400px;height:400px;
+  background:radial-gradient(circle,#3b82f6,transparent);
+  bottom:-80px;left:-80px;
+  animation-delay:-7s;
+}
+.gradient-orb:nth-child(3){
+  width:350px;height:350px;
+  background:radial-gradient(circle,#06b6d4,transparent);
+  top:40%;left:50%;
+  animation-delay:-14s;
+}
+@keyframes orb-float{
+  0%,100%{transform:translate(0,0)scale(1)}
+  25%{transform:translate(40px,-30px)scale(1.1)}
+  50%{transform:translate(-20px,20px)scale(0.95)}
+  75%{transform:translate(-30px,-20px)scale(1.05)}
+}
+
+/* ===== NAV ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 2rem;height:74px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(245,243,255,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid transparent;
+  transition:all 0.35s;
+}
+.nav.scrolled{
+  height:62px;background:rgba(245,243,255,0.95);
+  border-bottom-color:var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.logo{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  text-decoration:none;
+}
+.logo-mark{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--grad-fire);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem;letter-spacing:0.05em;
+  box-shadow:0 4px 14px rgba(124,58,237,0.35);
+}
+.logo-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:0.08em;
+  color:var(--text);line-height:1;
+}
+.logo-text small{
+  display:block;font-family:'DM Sans','Noto Sans SC',sans-serif;
+  font-size:0.6rem;color:var(--text-muted);letter-spacing:0.06em;font-weight:400;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--text-secondary);text-decoration:none;
+  font-size:0.87rem;font-weight:500;
+  transition:color 0.25s;position:relative;padding:4px 0;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:2px;
+  background:var(--grad-fire);
+  transition:width 0.3s;border-radius:1px;
+}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--grad-fire);color:#fff!important;
+  padding:10px 24px!important;border-radius:100px;
+  font-weight:600!important;box-shadow:0 4px 16px rgba(124,58,237,0.3);
+  transition:all 0.3s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(124,58,237,0.4)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:25px;height:2.5px;background:var(--text);transition:0.3s;border-radius:2px}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;padding:140px 2rem 100px;
+  background:var(--grad-hero);overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(124,58,237,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 30%,rgba(67,97,238,0.1) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 80%,rgba(247,127,0,0.08) 0%,transparent 50%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:center;max-width:1240px;
+  margin:0 auto;width:100%;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(139,92,246,0.15);
+  backdrop-filter:blur(8px);
+  color:rgba(255,255,255,0.9);
+  padding:7px 20px;border-radius:100px;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.05em;
+  border:1px solid rgba(255,255,255,0.15);
+  margin-bottom:1.5rem;
+}
+.hero-badge .pulse-dot{
+  width:7px;height:7px;background:#8b5cf6;border-radius:50%;
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 8px #8b5cf6}50%{opacity:0.3;box-shadow:0 0 16px #8b5cf6}}
+.hero h1{
+  font-family:'Bebas Neue','Noto Sans SC',sans-serif;
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:400;line-height:0.95;margin-bottom:1.25rem;
+  letter-spacing:-0.01em;color:#fff;
+}
+.hero h1 .grad-text{
+  background:var(--grad-sunset);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:1.08rem;color:rgba(255,255,255,0.6);
+  max-width:440px;margin-bottom:2.5rem;line-height:1.75;
+}
+.hero-stats{display:flex;gap:2rem;margin-bottom:2.5rem}
+.hero-stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;color:#fff;line-height:1;
+  background:var(--grad-sunset);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-stat-label{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:4px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--grad-fire);color:#fff;
+  padding:15px 34px;border-radius:100px;
+  font-weight:700;font-size:0.95rem;letter-spacing:0.02em;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 6px 24px rgba(124,58,237,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(230,57,70,0.45)}
+.btn-glass{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(8px);
+  color:#fff;padding:15px 34px;border-radius:100px;
+  font-weight:600;font-size:0.95rem;
+  border:1px solid rgba(255,255,255,0.2);cursor:pointer;text-decoration:none;
+  transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-glass:hover{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.4)}
+.hero-visual{display:flex;align-items:center;justify-content:center}
+.hero-img-wrap{
+  width:100%;max-width:500px;aspect-ratio:1/1;
+  border-radius:var(--radius-xl);overflow:hidden;
+  position:relative;
+  box-shadow:0 24px 80px rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.1);
+}
+.hero-img-wrap img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+/* ===== SECTION COMMON ===== */
+.section{padding:100px 2rem;position:relative;z-index:1}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:0.9rem;letter-spacing:0.15em;
+  background:var(--grad-fire);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:0.5rem;display:inline-block;
+}
+.section-title{
+  font-family:'Bebas Neue','Noto Sans SC',sans-serif;
+  font-size:clamp(2.4rem,4vw,3.4rem);font-weight:400;
+  margin-bottom:0.75rem;line-height:1.1;letter-spacing:-0.01em;
+}
+.section-subtitle{color:var(--text-secondary);font-size:1.05rem;margin-bottom:3.5rem;max-width:560px}
+
+/* ===== FACILITIES ===== */
+#facilities{background:linear-gradient(180deg,#ede9fe 0%,#e0e7ff 100%);position:relative}
+#facilities::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--grad-fire);
+}
+.facilities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.facility-card{
+  background:var(--white);border-radius:var(--radius);
+  overflow:hidden;border:1px solid var(--border);
+  transition:all 0.35s;position:relative;
+}
+.facility-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-xl);border-color:transparent;
+}
+.facility-card:hover::after{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(180deg,transparent 50%,rgba(124,58,237,0.04));
+  pointer-events:none;
+}
+.facility-img{
+  width:100%;aspect-ratio:16/10;object-fit:cover;display:block;
+}
+.facility-body{padding:1.5rem}
+.facility-body h3{font-size:1.15rem;font-weight:700;margin-bottom:0.35rem}
+.facility-body p{font-size:0.86rem;color:var(--text-secondary);line-height:1.6}
+.facility-tag{
+  display:inline-block;padding:3px 12px;border-radius:100px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.04em;margin-bottom:0.75rem;
+  background:rgba(124,58,237,0.07);color:#7c3aed;
+}
+
+/* ===== MEMBERSHIP ===== */
+.membership-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.membership-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f5f0ff 100%);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+  transition:all 0.35s;position:relative;overflow:hidden;
+}
+.membership-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.membership-card.featured{
+  border:2px solid transparent;
+  background:linear-gradient(180deg,#ffffff 0%,#f5f0ff 100%);
+}
+.membership-card.featured::before{
+  content:'';position:absolute;inset:-2px;border-radius:var(--radius);
+  background:var(--grad-fire);z-index:-1;
+}
+.membership-card.featured::after{
+  content:'🔥 最热门';position:absolute;top:16px;right:16px;
+  background:var(--grad-fire);color:#fff;
+  padding:4px 14px;border-radius:100px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.03em;
+}
+.membership-card h3{font-size:1.3rem;font-weight:700;margin-bottom:0.25rem}
+.membership-price{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;line-height:1;margin:1rem 0;
+}
+.membership-price .yuan{font-size:1.2rem;vertical-align:super}
+.membership-price .period{font-size:0.9rem;color:var(--text-muted);font-weight:400;font-family:'DM Sans','Noto Sans SC',sans-serif}
+.membership-card ul{list-style:none;margin-bottom:1.5rem}
+.membership-card li{
+  padding:0.5rem 0;font-size:0.88rem;color:var(--text-secondary);
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.membership-card li:last-child{border-bottom:none}
+.membership-card li::before{content:'✓';color:#2a9d8f;font-weight:700;flex-shrink:0}
+.btn-membership{
+  display:block;width:100%;text-align:center;
+  padding:13px;border-radius:100px;
+  font-weight:700;font-size:0.92rem;border:none;cursor:pointer;
+  transition:all 0.3s;text-decoration:none;
+}
+.btn-membership.outline{
+  background:transparent;color:var(--text);
+  border:2px solid var(--border);
+}
+.btn-membership.outline:hover{background:var(--bg-alt);border-color:var(--text)}
+.btn-membership.gradient{
+  background:var(--grad-fire);color:#fff;
+  box-shadow:0 4px 16px rgba(124,58,237,0.3);
+}
+.btn-membership.gradient:hover{box-shadow:0 8px 28px rgba(230,57,70,0.4);transform:translateY(-1px)}
+
+/* ===== TRAINERS ===== */
+#trainers{background:linear-gradient(180deg,#e0e7ff 0%,#ede9fe 100%)}
+.trainers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.trainer-card{
+  background:var(--white);border-radius:var(--radius);
+  overflow:hidden;border:1px solid var(--border);
+  transition:all 0.35s;text-align:center;
+}
+.trainer-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl)}
+.trainer-img-wrap{
+  width:100%;aspect-ratio:1/1;overflow:hidden;
+  position:relative;
+}
+.trainer-img-wrap img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 0.5s;
+}
+.trainer-card:hover .trainer-img-wrap img{transform:scale(1.06)}
+.trainer-img-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,0.5));
+}
+.trainer-cert{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  background:rgba(255,255,255,0.9);color:var(--text);
+  padding:4px 14px;border-radius:100px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.03em;
+  white-space:nowrap;
+}
+.trainer-body{padding:1.5rem}
+.trainer-body h4{font-size:1.05rem;font-weight:700;margin-bottom:2px}
+.trainer-body .role{font-size:0.82rem;color:var(--text-muted);margin-bottom:0.5rem}
+.trainer-body .bio{font-size:0.84rem;color:var(--text-secondary);line-height:1.6}
+
+/* ===== SCHEDULE ===== */
+.schedule-wrap{
+  background:linear-gradient(180deg,#ffffff 0%,#faf9ff 100%);border-radius:var(--radius-lg);
+  border:1px solid var(--border);overflow:hidden;
+}
+.schedule-table{
+  width:100%;border-collapse:collapse;font-size:0.88rem;
+}
+.schedule-table th{
+  background:var(--grad-dark);color:#fff;
+  padding:14px 16px;font-weight:600;font-size:0.8rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+.schedule-table td{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+}
+.schedule-table tr:last-child td{border-bottom:none}
+.schedule-table tr:hover td{background:var(--bg-alt)}
+.schedule-class{
+  display:inline-block;padding:3px 12px;border-radius:100px;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.03em;
+}
+.class-strength{background:rgba(124,58,237,0.08);color:#7c3aed}
+.class-cardio{background:rgba(59,130,246,0.08);color:#3b82f6}
+.class-yoga{background:rgba(6,182,212,0.08);color:#06b6d4}
+.class-fight{background:rgba(139,92,246,0.08);color:#8b5cf6}
+
+/* ===== LOCATION (feature section) ===== */
+.location-hero{
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  align-items:stretch;margin-bottom:3rem;
+}
+.location-illustration{
+  background:var(--grad-dark);border-radius:var(--radius-lg);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  position:relative;
+  min-height:360px;
+}
+.location-illustration::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 40%,rgba(230,57,70,0.2),transparent 60%),
+    radial-gradient(ellipse at 70% 60%,rgba(67,97,238,0.15),transparent 60%);
+  pointer-events:none;
+}
+.location-info{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:1rem;
+}
+.location-info h3{font-size:1.6rem;font-weight:700;margin-bottom:0.75rem}
+.location-info .addr{
+  font-size:1rem;color:var(--text-secondary);margin-bottom:0.5rem;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.location-info .addr svg{flex-shrink:0;margin-top:3px}
+.location-qr-row{display:flex;gap:1.5rem;margin-top:1.5rem;align-items:center}
+.location-qr{
+  width:100px;height:100px;border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:6px;background:#fff;
+}
+.location-qr svg{width:100%;height:100%}
+.location-qr-label{font-size:0.75rem;color:var(--text-muted)}
+.location-hours{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem
+}
+.hour-item{font-size:0.85rem}
+.hour-item strong{display:block;font-size:0.9rem}
+
+/* ===== MAP ===== */
+
+/* ===== CTA ===== */
+.cta-section{
+  text-align:center;padding:100px 2rem;
+  background:var(--grad-dark);position:relative;overflow:hidden;
+  border-radius:var(--radius-lg);margin:0 2rem 80px;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(124,58,237,0.3),transparent 50%),
+    radial-gradient(ellipse at 80% 40%,rgba(67,97,238,0.15),transparent 40%);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-family:'Bebas Neue','Noto Sans SC',sans-serif;
+  font-size:clamp(2.4rem,4vw,3.4rem);font-weight:400;
+  color:#fff;margin-bottom:0.75rem;letter-spacing:-0.01em;
+  position:relative;
+}
+.cta-section p{color:rgba(255,255,255,0.6);margin-bottom:2rem;max-width:460px;margin-left:auto;margin-right:auto;font-size:0.95rem;position:relative}
+.cta-section .btn-primary{font-size:1rem;padding:17px 44px;position:relative}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:linear-gradient(180deg,#1e1b4b 0%,#0f172a 100%);border-top:1px solid var(--border);
+  padding:60px 2rem 30px;position:relative;z-index:1;color:#e2e8f0
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  max-width:1200px;margin:0 auto 40px;
+}
+.footer-brand .logo-text{cursor:default;color:#e2e8f0}
+.footer-brand p{font-size:0.85rem;color:#94a3b8;margin-top:0.75rem;max-width:280px}
+.footer-col h4{font-size:0.78rem;font-weight:700;letter-spacing:0.1em;color:#e2e8f0;margin-bottom:1rem;text-transform:uppercase}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:0.6rem}
+.footer-col a{color:#94a3b8;text-decoration:none;font-size:0.85rem;transition:color 0.3s}
+.footer-col a:hover{color:#7c3aed}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.8rem;color:#94a3b8;
+}
+.footer-social{display:flex;gap:0.75rem}
+.footer-social a{
+  width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--border);display:flex;
+  align-items:center;justify-content:center;
+  color:var(--text-secondary);transition:all 0.3s;
+  text-decoration:none;font-size:0.85rem;font-weight:600;
+}
+.footer-social a:hover{background:var(--grad-fire);color:#fff;border-color:transparent}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(36px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== GRAIN TEXTURE ===== */
+.grain-overlay{
+  position:fixed;inset:0;pointer-events:none;z-index:9999;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== TECH OVERLAYS ===== */
+.tech-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:9998;
+  opacity:0.03;
+  background-image:
+    linear-gradient(rgba(124,58,237,0.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,58,237,0.3) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-scanline{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(139,92,246,0.3),transparent);
+  animation:scan 4s linear infinite;
+  pointer-events:none;z-index:2;
+}
+@keyframes scan{
+  0%{top:0;opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{top:100%;opacity:0}
+}
+
+/* ===== GLASS MORPHISM ENHANCEMENT ===== */
+.course-card,.facility-card,.membership-card,.trainer-card,.nutri-card,.testimonial-card{
+  backdrop-filter:blur(2px);
+}
+
+/* ===== GLOW BORDERS ON HOVER ===== */
+.course-card:hover,.facility-card:hover,.membership-card:hover,.trainer-card:hover{
+  box-shadow:0 0 30px rgba(124,58,237,0.15),0 0 60px rgba(59,130,246,0.08),var(--shadow-xl);
+}
+.trainer-card:hover .trainer-cert{
+  box-shadow:0 0 15px rgba(124,58,237,0.4);
+}
+
+/* ===== TECH TYPOGRAPHY ===== */
+.hero-stat-num{
+  font-family:'Orbitron','Bebas Neue',monospace;
+  letter-spacing:0.05em;
+}
+.membership-price{
+  font-family:'Orbitron','Bebas Neue',monospace;
+  letter-spacing:0.03em;
+}
+
+/* ===== NEON DIVIDERS ===== */
+.section-inner::after{
+  content:'';display:block;
+  width:60px;height:3px;
+  background:linear-gradient(90deg,#7c3aed,#3b82f6,transparent);
+  border-radius:2px;
+  margin-top:1.5rem;
+}
+
+/* ===== HOLOGRAPHIC SHIMMER ON HERO IMAGE ===== */
+.hero-img-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(59,130,246,0.1),rgba(6,182,212,0.05));
+  z-index:1;pointer-events:none;
+  border-radius:var(--radius-xl);
+}
+
+/* ===== TECH BADGES ===== */
+.hero-badge{
+  font-family:'DM Sans',monospace;
+  letter-spacing:0.08em;
+}
+.section-label{
+  position:relative;
+  padding-left:1rem;
+}
+.section-label::before{
+  content:'> ';
+  position:absolute;left:0;
+  opacity:0.5;
+}
+
+/* ===== DATA PULSE ON STATS ===== */
+.hero-stat::after{
+  content:'';position:absolute;inset:-2px;
+  border-radius:100px;
+  border:1px solid rgba(124,58,237,0.2);
+  animation:stat-pulse 3s ease-in-out infinite;
+}
+@keyframes stat-pulse{
+  0%,100%{opacity:0.3;transform:scale(1)}
+  50%{opacity:0.8;transform:scale(1.03)}
+}
+
+/* ===== GLOWING SCHEDULE TABLE ===== */
+.schedule-wrap{
+  box-shadow:0 0 40px rgba(124,58,237,0.08);
+}
+.schedule-table th{
+  letter-spacing:0.15em;
+  font-family:'Orbitron','DM Sans',monospace;
+  font-size:0.72rem;
+}
+
+/* ===== CYBER CORNERS ON CARDS ===== */
+.facility-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:20px;height:20px;
+  border-top:2px solid rgba(124,58,237,0.15);
+  border-left:2px solid rgba(124,58,237,0.15);
+  border-radius:var(--radius) 0 0 0;
+  z-index:2;pointer-events:none;opacity:0;
+  transition:opacity 0.3s;
+}
+.facility-card:hover::before{opacity:1}
+
+/* ===== DIGITAL NOISE ON HERO ===== */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ===== GLOWING FOOTER SOCIAL ===== */
+.footer-social a:hover{
+  box-shadow:0 0 20px rgba(124,58,237,0.4);
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{order:-1}
+  .hero-img-wrap{max-width:320px;aspect-ratio:1/1}
+  .location-hero{grid-template-columns:1fr}
+  .schedule-wrap{overflow-x:auto}
+  .schedule-table{min-width:600px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.mobile-open{
+    display:flex;flex-direction:column;position:absolute;
+    top:74px;left:0;right:0;background:var(--white);
+    border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1rem;
+    box-shadow:var(--shadow-lg);
+  }
+  .cta-section{margin:0 1rem 60px;padding:80px 1.5rem;border-radius:var(--radius)}
+}
+@media(max-width:550px){
+  .section{padding:60px 1rem}
+  .hero{padding:110px 1rem 50px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .membership-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="gradient-bg">
+  <div class="gradient-orb"></div>
+  <div class="gradient-orb"></div>
+  <div class="gradient-orb"></div>
+</div>
+<div class="grain-overlay"></div>
+<div class="tech-grid"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <div class="logo-mark">曦</div>
+    <div class="logo-text">曦园铁馆<small>XIYUAN IRON</small></div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">关于铁馆</a></li>
+    <li><a href="#facilities">场馆设施</a></li>
+    <li><a href="#trainers">教练团队</a></li>
+    <li><a href="#schedule">课程表</a></li>
+    <li><a href="#membership">会员方案</a></li>
+    <li><a href="#location">位置导航</a></li>
+    <li><a href="#cta" class="nav-cta">免费体验</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('mobile-open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-scanline" style="top:20%"></div>
+    <div class="hero-grid">
+    <div class="hero-text reveal">
+      <div class="hero-badge"><span class="pulse-dot"></span> 山西大学东山校区 · 曦园2号</div>
+      <h1>山大的<span class="grad-text">铁血</span><br>训练场</h1>
+      <p>背靠东山，依傍曦园。顶级器械、专业教练、热血氛围——你的每一滴汗水，都值得被认真对待。</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">800㎡</div><div class="hero-stat-label">训练面积</div></div>
+        <div><div class="hero-stat-num">60+</div><div class="hero-stat-label">专业器械</div></div>
+        <div><div class="hero-stat-num">6</div><div class="hero-stat-label">星级教练</div></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#membership" class="btn-primary">查看会员方案 →</a>
+        <a href="#location" class="btn-glass">📍 查看位置</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80&fit=crop" alt="曦园铁馆训练场景" loading="eager" onerror="this.style.display='none';this.parentElement.style.background='var(--grad-fire)'">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about" style="background:var(--grad-dark);color:#fff;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(124,58,237,0.15),transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(59,130,246,0.1),transparent 60%);pointer-events:none"></div>
+  <div class="section-inner" style="position:relative;z-index:1">
+    <div class="section-label reveal">关于我们</div>
+    <h2 class="section-title reveal" style="color:#fff">曦园二号铁馆</h2>
+    <p class="section-subtitle reveal" style="color:rgba(255,255,255,0.5);max-width:700px">不是连锁商业健身房，没有烦人的推销。这里只有铁、汗水和一群认真训练的人。</p>
+    
+    <div class="about-stats reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:3rem">
+      <div style="text-align:center;padding:2rem 1rem;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.06)">
+        <div style="font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">2024</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.5rem">创立年份</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1rem;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.06)">
+        <div style="font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">800</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.5rem">平方米</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1rem;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.06)">
+        <div style="font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">60+</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.5rem">专业器械</div>
+      </div>
+      <div style="text-align:center;padding:2rem 1rem;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.06)">
+        <div style="font-family:'Orbitron',monospace;font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">100%</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.5rem">纯粹铁馆</div>
+      </div>
+    </div>
+
+    <div class="about-pillars reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:2rem;transition:all 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(139,92,246,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(139,92,246,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.4rem">🔩</div>
+        <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;color:#e2e8f0">纯粹的力量美学</h4>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.45);line-height:1.7">在健身圈，「铁馆」是最高赞誉。没有花哨营销，只有杠铃落地的闷响和铁片碰撞的节奏。我们来真的。</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:2rem;transition:all 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(59,130,246,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(59,130,246,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.4rem">🎓</div>
+        <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;color:#e2e8f0">山大学子，为山大学子</h4>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.45);line-height:1.7">由山大校友创立，扎根东山校区曦园二号。最懂学生的时间、预算和需求——下课就开练，步行三分钟。</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:2rem;transition:all 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.06)';this.style.borderColor='rgba(6,182,212,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)';this.style.borderColor='rgba(255,255,255,0.06)'">
+        <div style="width:48px;height:48px;border-radius:12px;background:rgba(6,182,212,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.4rem">🧬</div>
+        <h4 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;color:#e2e8f0">科学训练，拒绝玄学</h4>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.45);line-height:1.7">从新手入门到竞赛备赛，教练团队持证上岗，用数据和经验说话。这里的每一公斤增长都有据可查。</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:3rem;padding:2rem;background:rgba(255,255,255,0.02);border-radius:20px;border:1px solid rgba(255,255,255,0.05);text-align:center">
+      <p style="font-size:1.1rem;color:rgba(255,255,255,0.6);font-style:italic;max-width:600px;margin:0 auto">「铁不只是金属——它是意志、是纪律、是日复一日的坚持。每个人心里都有一块铁，来这里，把它炼成钢。」</p>
+      <div style="margin-top:1rem;font-size:0.85rem;color:rgba(255,255,255,0.3)">—— 曦园铁馆 · 创立初衷</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FACILITIES ===== -->
+<section class="section" id="facilities">
+  <div class="section-inner">
+    <div class="section-label reveal">场馆设施</div>
+    <h2 class="section-title reveal">800㎡ 专业训练空间</h2>
+    <p class="section-subtitle reveal">分区明确，器械齐全，满足从新手到竞技级的所有需求</p>
+    <div class="facilities-grid">
+      <div class="facility-card reveal">
+        <img class="facility-img" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80&fit=crop" alt="力量器械区" loading="lazy" onerror="this.style.display='none'">
+        <div class="facility-body">
+          <span class="facility-tag">力量区</span>
+          <h3>自由力量区</h3>
+          <p>8 台深蹲架、竞技级杠铃组、哑铃 2-50kg 全覆盖，配重片充足无需排队。</p>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img class="facility-img" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600&q=80&fit=crop" alt="有氧区" loading="lazy" onerror="this.style.display='none'">
+        <div class="facility-body">
+          <span class="facility-tag">有氧区</span>
+          <h3>有氧心肺区</h3>
+          <p>12 台跑步机、椭圆机、划船机、风阻单车，全景落地窗直面东山绿意。</p>
+        </div>
+      </div>
+      <div class="facility-card reveal">
+        <img class="facility-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80&fit=crop" alt="功能区" loading="lazy" onerror="this.style.display='none'">
+        <div class="facility-body">
+          <span class="facility-tag">功能区</span>
+          <h3>功能训练 & 团课区</h3>
+          <p>TRX、战绳、药球、跳箱一应俱全，每日 4-6 节团课滚动开放。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TRAINERS ===== -->
+<section class="section" id="trainers">
+  <div class="section-inner">
+    <div class="section-label reveal">教练团队</div>
+    <h2 class="section-title reveal">与强者同行</h2>
+    <p class="section-subtitle reveal">持证上岗，人均 5 年以上执教经验</p>
+    <div class="trainers-grid">
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80&fit=crop" alt="荣一兴" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">NSCA-CSCS 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>荣一兴</h4>
+          <div class="role">创始人 / 力量 & 形体教练</div>
+          <div class="bio">全国健身比基尼冠军，10 年执教经验。专注女性塑形与力量美学。</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&q=80&fit=crop&crop=faces" alt="李建昊" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">ACE-CPT 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>李建昊</h4>
+          <div class="role">体能 & 减脂教练</div>
+          <div class="bio">运动人体科学硕士，擅长 HIIT 燃脂与功能性体能训练。</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80&fit=crop&crop=faces" alt="胡唐杰" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">NSCA-CPT 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>胡唐杰</h4>
+          <div class="role">力量举教练</div>
+          <div class="bio">前省队举重运动员，专注三大项技术与运动损伤预防。</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560089000-7433a4ebbd64?w=500&q=80&fit=crop" alt="刘予涵" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">RYT-500 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>刘予涵</h4>
+          <div class="role">瑜伽 & 柔韧教练</div>
+          <div class="bio">印度瑞诗凯诗进修归来，专注流瑜伽、普拉提与体态矫正。</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80&fit=crop&crop=faces" alt="史傲晨" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">NASM-PES 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>史傲晨</h4>
+          <div class="role">格斗体能教练</div>
+          <div class="bio">MMA 职业选手出身，将格斗训练与爆发力体能完美融合。</div>
+        </div>
+      </div>
+      <div class="trainer-card reveal">
+        <div class="trainer-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80&fit=crop&crop=faces" alt="石峰嘉" loading="lazy" onerror="this.style.display='none'">
+          <span class="trainer-cert">ACE-HC 认证</span>
+        </div>
+        <div class="trainer-body">
+          <h4>石峰嘉</h4>
+          <div class="role">康复 & 营养教练</div>
+          <div class="bio">运动康复学背景，专注伤病预防、运动营养及个性化饮食方案。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="section" id="schedule">
+  <div class="section-inner">
+    <div class="section-label reveal">每周课程</div>
+    <h2 class="section-title reveal">团课时间表</h2>
+    <p class="section-subtitle reveal">持卡会员免费参加，无需预约，到点开练</p>
+    <div class="schedule-wrap reveal">
+      <table class="schedule-table">
+        <thead>
+          <tr><th>时间</th><th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th>周六</th><th>周日</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>07:00-08:00</strong></td>
+            <td><span class="schedule-class class-yoga">晨间瑜伽</span></td>
+            <td><span class="schedule-class class-cardio">HIIT 燃脂</span></td>
+            <td><span class="schedule-class class-yoga">晨间瑜伽</span></td>
+            <td><span class="schedule-class class-cardio">HIIT 燃脂</span></td>
+            <td><span class="schedule-class class-yoga">晨间瑜伽</span></td>
+            <td><span class="schedule-class class-strength">晨间力量</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>12:30-13:30</strong></td>
+            <td><span class="schedule-class class-strength">核心训练</span></td>
+            <td><span class="schedule-class class-yoga">流瑜伽</span></td>
+            <td><span class="schedule-class class-strength">核心训练</span></td>
+            <td><span class="schedule-class class-yoga">流瑜伽</span></td>
+            <td><span class="schedule-class class-fight">拳击入门</span></td>
+            <td><span class="schedule-class class-cardio">动感单车</span></td>
+            <td><span class="schedule-class class-cardio">动感单车</span></td>
+          </tr>
+          <tr>
+            <td><strong>17:30-18:30</strong></td>
+            <td><span class="schedule-class class-cardio">燃脂搏击</span></td>
+            <td><span class="schedule-class class-strength">杠铃操</span></td>
+            <td><span class="schedule-class class-cardio">燃脂搏击</span></td>
+            <td><span class="schedule-class class-strength">杠铃操</span></td>
+            <td><span class="schedule-class class-fight">拳击进阶</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>19:30-20:30</strong></td>
+            <td><span class="schedule-class class-strength">力量举基础</span></td>
+            <td><span class="schedule-class class-fight">综合格斗</span></td>
+            <td><span class="schedule-class class-strength">力量举基础</span></td>
+            <td><span class="schedule-class class-fight">综合格斗</span></td>
+            <td><span class="schedule-class class-cardio">夜跑团</span></td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== MEMBERSHIP ===== -->
+<section class="section" id="membership">
+  <div class="section-inner">
+    <div class="section-label reveal">会员方案</div>
+    <h2 class="section-title reveal">选一个适合你的节奏</h2>
+    <p class="section-subtitle reveal">无隐形消费，无推销套路。学生特惠，凭校园卡再减 ¥50</p>
+    <div class="membership-cards">
+      <div class="membership-card reveal">
+        <h3>🎓 学生月卡</h3>
+        <div class="membership-price"><span class="yuan">¥</span>99<span class="period"> / 月</span></div>
+        <ul>
+          <li>全时段自由训练</li>
+          <li>免费参加团课</li>
+          <li>1 次体测评估</li>
+          <li>储物柜使用权</li>
+        </ul>
+        <a href="#" class="btn-membership outline" onclick="alert('感谢选择！请到店激活 🎉')">立即开通</a>
+      </div>
+      <div class="membership-card featured reveal">
+        <h3>🔥 学期畅练卡</h3>
+        <div class="membership-price"><span class="yuan">¥</span>399<span class="period"> / 学期</span></div>
+        <ul>
+          <li>全时段自由训练</li>
+          <li>不限次数团课</li>
+          <li>2 次体测 + 方案定制</li>
+          <li>专属储物柜</li>
+          <li>1 节私教体验课</li>
+          <li>蛋白粉补给吧 8 折</li>
+        </ul>
+        <a href="#" class="btn-membership gradient" onclick="alert('学期卡是最划算的选择！到店激活 🚀')">立即开通</a>
+      </div>
+      <div class="membership-card reveal">
+        <h3>💎 年度铁友卡</h3>
+        <div class="membership-price"><span class="yuan">¥</span>699<span class="period"> / 年</span></div>
+        <ul>
+          <li>全年无限次训练</li>
+          <li>所有团课免费</li>
+          <li>每季度体测追踪</li>
+          <li>VIP 专属储物柜</li>
+          <li>3 节私教课</li>
+          <li>蛋白粉补给吧 7 折</li>
+          <li>优先赛事报名</li>
+        </ul>
+        <a href="#" class="btn-membership outline" onclick="alert('铁友卡，一年之约！到店激活 💪')">立即开通</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== LOCATION ===== -->
+<section class="section" id="location">
+  <div class="section-inner">
+    <div class="section-label reveal">位置导航</div>
+    <h2 class="section-title reveal">找到我们</h2>
+    <p class="section-subtitle reveal">山西大学东山校区 · 曦园2号352</p>
+
+    <!-- Location illustration (SVG scene) -->
+    <div class="location-hero reveal">
+      <div class="location-illustration">
+        <img src="location-map.png" alt="山西大学东山校区 · 曦园铁馆位置" style="width:100%;height:100%;object-fit:cover;border-radius:16px;display:block">
+        <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;padding:8px 20px;border-radius:100px;font-weight:700;font-size:14px;box-shadow:0 4px 20px rgba(124,58,237,0.5);z-index:2;white-space:nowrap;font-family:'Noto Sans SC',sans-serif">📍 曦园铁馆 · 曦园2号352</div>
+      </div>
+      <div class="location-info">
+        <h3>📍 山西省太原市</h3>
+        <div class="addr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Z"/></svg>
+          <span>山西大学东山校区 · 曦园2号352</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:0.5rem">从宿舍区步行仅需 3 分钟，下课直接开练</p>
+        <div class="location-hours">
+          <div class="hour-item"><strong>周一至周五</strong>06:30 - 22:30</div>
+          <div class="hour-item"><strong>周六至周日</strong>08:00 - 21:00</div>
+        </div>
+        <div class="location-qr-row">
+          <div class="location-qr">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <!-- Simple QR-like pattern representing location -->
+              <rect width="100" height="100" fill="#fff"/>
+              <rect x="5" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <rect x="12" y="12" width="21" height="21" rx="2" fill="#1a1a1a"/>
+              <rect x="16" y="16" width="13" height="13" rx="1" fill="#fff"/>
+              <rect x="60" y="5" width="35" height="35" rx="3" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <rect x="67" y="12" width="21" height="21" rx="2" fill="#1a1a1a"/>
+              <rect x="71" y="16" width="13" height="13" rx="1" fill="#fff"/>
+              <rect x="5" y="60" width="35" height="35" rx="3" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+              <rect x="12" y="67" width="21" height="21" rx="2" fill="#1a1a1a"/>
+              <rect x="16" y="71" width="13" height="13" rx="1" fill="#fff"/>
+              <rect x="12" y="50" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="24" y="50" width="6" height="6" rx="1" fill="#7c3aed"/>
+              <rect x="36" y="50" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="48" y="50" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="60" y="50" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="72" y="50" width="6" height="6" rx="1" fill="#7c3aed"/>
+              <rect x="84" y="50" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="50" y="12" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="50" y="24" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="50" y="36" width="6" height="6" rx="1" fill="#7c3aed"/>
+              <rect x="12" y="84" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="24" y="84" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="36" y="84" width="6" height="6" rx="1" fill="#7c3aed"/>
+              <rect x="48" y="60" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="60" y="60" width="6" height="6" rx="1" fill="#7c3aed"/>
+              <rect x="72" y="60" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="72" y="72" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="84" y="72" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="48" y="72" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="60" y="84" width="6" height="6" rx="1" fill="#1a1a1a"/>
+              <rect x="84" y="84" width="6" height="6" rx="1" fill="#1a1a1a"/>
+            </svg>
+          </div>
+          <div class="location-qr-label">扫码添加<br>客服微信</div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+
+
+<!-- ===== CTA ===== -->
+<section class="cta-section reveal" id="cta">
+  <h2>今天就来练一把？</h2>
+  <p>首周免费体验，不限器械、不限团课。走到曦园 2 号，推门就是你的战场。</p>
+  <a href="#" class="btn-primary" onclick="alert('我们在曦园2号352等你！🔥')">免费预约体验 →</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-mark">曦</div>
+        <div class="logo-text">曦园铁馆<small>XIYUAN IRON</small></div>
+      </div>
+      <p>山西大学东山校区曦园2号352<br>背靠东山，热血铁馆</p>
+    </div>
+    <div class="footer-col">
+      <h4>导航</h4>
+      <ul>
+        <li><a href="#facilities">场馆设施</a></li>
+        <li><a href="#membership">会员方案</a></li>
+        <li><a href="#trainers">教练团队</a></li>
+        <li><a href="#schedule">课程表</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>服务</h4>
+      <ul>
+        <li><a href="#">私教预约</a></li>
+        <li><a href="#">体测评估</a></li>
+        <li><a href="#">营养咨询</a></li>
+        <li><a href="#">赛事报名</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <ul>
+        <li><a href="#">📞 135-XXXX-XXXX</a></li>
+        <li><a href="#">📧 xiyuan@iron.fit</a></li>
+        <li><a href="#">💬 微信：xiyuan_iron</a></li>
+        <li><a href="#location">📍 查看地图</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 曦园铁馆 · 山西大学东山校区 · 曦园2号352</span>
+    <div class="footer-social">
+      <a href="#" title="微博">微</a>
+      <a href="#" title="微信">信</a>
+      <a href="#" title="B站">B</a>
+      <a href="#" title="小红书">红</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const siblings = Array.from(el.parentNode?.children || []).filter(c => c.classList.contains('reveal'));
+      const idx = siblings.indexOf(el);
+      el.style.transitionDelay = `${Math.min(idx * 0.05, 0.5)}s`;
+      el.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+// Mobile nav
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open'));
+});
+
+// Image fallback
+document.querySelectorAll('img').forEach(img => {
+  img.addEventListener('error', function() {
+    const wrap = this.closest('.hero-img-wrap,.facility-card,.trainer-img-wrap');
+    if(wrap){
+      if(wrap.classList.contains('hero-img-wrap')) wrap.style.background='var(--grad-fire)';
+      else if(wrap.classList.contains('trainer-img-wrap')) wrap.style.background='var(--grad-royal)';
+    }
+    this.style.display='none';
+  });
+});
+</script>
+</body>
+</html>
